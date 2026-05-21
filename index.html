@@ -3,18 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <meta http-equiv="X-Frame-Options" content="DENY">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://img.icons8.com; style-src 'self' 'unsafe-inline';">
-    
     <title>Coleta de Pilhas | IFMT Cuiabá</title>
     <style>
         :root {
-            --ifmt-verde: #32a041; 
+            --ifmt-verde: #32a041; /* Verde oficial ajustado */
             --ifmt-verde-escuro: #257a31;
             --ifmt-vermelho: #e30613;
-            --ifmt-laranja: #f39c12; 
+            --ifmt-laranja: #f39c12; /* Para alertas de toxicidade */
             --bg-cinza: #f0f2f5;
             --shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
@@ -68,34 +63,6 @@
             margin: 1.5rem 0;
             font-size: 1.2rem;
             box-shadow: 0 4px 10px rgba(50, 160, 65, 0.3);
-        }
-
-        /* CARD NO LUGAR DA FOTO - FOCO NO RESTAURANTE */
-        .ponto-entrega-destaque {
-            background: linear-gradient(135deg, #ffffff 0%, #f4fbf5 100%);
-            border: 2px solid var(--ifmt-verde);
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            margin: 25px 0;
-            box-shadow: 0 4px 12px rgba(50, 160, 65, 0.08);
-        }
-
-        .ponto-entrega-destaque h2 {
-            color: var(--ifmt-verde-escuro);
-            margin-top: 0;
-            font-size: 1.6rem;
-        }
-
-        .ponto-entrega-destaque .localizacao {
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: var(--ifmt-vermelho);
-            background: #fff0f1;
-            display: inline-block;
-            padding: 5px 15px;
-            border-radius: 8px;
-            margin: 10px 0;
         }
 
         .highlight-box {
@@ -189,7 +156,6 @@
             .info-grid { grid-template-columns: 1fr; }
             .container { padding: 1.5rem; margin: 1rem; }
             h1 { font-size: 1.6rem; }
-            .ponto-entrega-destaque .localizacao { font-size: 1.1rem; }
         }
     </style>
 </head>
@@ -203,17 +169,10 @@
     <div class="container">
         <h1>🔋 Projeto de Extensão: Recolhimento de Pilhas</h1>
         
-        <p style="text-align: center; color: #636e72;">Iniciativa dos alunos do <strong>2º Semestre de Engenharia da Computação</strong> <br>Disciplina de <strong>Ciências do Ambiente</strong> | Orientação: <strong>Profª Simone Raquel Caldeira Moreira da Silva</strong></p>
+        <p style="text-align: center; color: #636e72;">Iniciativa da turma de <strong>Engenharia da Computação</strong> <br>Disciplina de <strong>Ciências Ambientais</strong></p>
 
         <div class="banner-periodo">
             📅 Participe de <strong>01 a 03 de Junho</strong>
-        </div>
-
-        <div class="ponto-entrega-destaque">
-            <h2>📍 Ponto de Coleta Oficial</h2>
-            <p>Traga suas pilhas usadas e deposite na urna identificada localizada no:</p>
-            <div class="localizacao">RESTAURANTE DO IFMT</div>
-            <p style="margin-bottom: 0; font-size: 0.9rem; color: #7f8c8d;">Fácil acesso para toda a comunidade acadêmica durante o horário de funcionamento.</p>
         </div>
         
         <div class="highlight-box">
@@ -227,25 +186,7 @@
 
         <div class="tech-note">
             <h4><img src="https://img.icons8.com/ios-filled/20/2b6cb0/processor.png" alt="icon"> Nota da Engenharia</h4>
-            <p>Você sabia? Pilhas alcalinas contam com uma reação eletroquímica de zinco e dióxido de manganês. Quando descartadas incorretamente, o invólucro sofre corrosão, liberando eletrólitos que alteram o pH do solo e atingem o lençol freático de Cuiabá.</p>
+            <p>Você sabia? Pilhas alcalinas contam com uma reação eletroquímica de zinco e dióxido de manganês. Quando descartadas incorretamente, o invólucro sofre corrosão, liberando eletrólitos que alteram o pH do solo e atingem o lençol freático.</p>
         </div>
 
         <div class="info-grid">
-            <div class="info-card">
-                <h3>🍽️ Logística no Restaurante</h3>
-                <p>A urna coletora está posicionada perto da entrada do refeitório. Você pode aproveitar o horário do almoço ou intervalo para fazer a sua entrega com segurança.</p>
-            </div>
-            <div class="info-card">
-                <h3>🛠️ Como Separar?</h3>
-                <p>Armazene as pilhas em um pote plástico limpo e seco. Não misture com materiais molhados ou lixo orgânico para evitar a oxidação precoce dos terminais antes do descarte.</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="footer">
-        <p><strong>Realização:</strong> Turma de Engenharia da Computação - IFMT Campus Octayde</p>
-        <p>© 2026 | Tecnologia e Engenharia a serviço do Meio Ambiente</p>
-    </div>
-
-</body>
-</html>
