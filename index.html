@@ -288,16 +288,7 @@
             var agora = new Date().getTime();
             var diferenca = dataAlvo - agora;
 
-            var dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
-            var horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            var minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
-            var segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
-
-            document.getElementById("dias").innerHTML = dias < 10 ? "0" + dias : dias;
-            document.getElementById("horas").innerHTML = horas < 10 ? "0" + horas : horas;
-            document.getElementById("minutos").innerHTML = minutes < 10 ? "0" + minutos : minutos;
-            document.getElementById("segundos").innerHTML = segundos < 10 ? "0" + segundos : segundos;
-
+            // Se o tempo acabou ou a data já passou
             if (diferenca < 0) {
                 clearInterval(x);
                 document.getElementById("cronometro-titulo").innerHTML = "Ação iniciada!";
@@ -305,7 +296,20 @@
                 document.getElementById("horas").innerHTML = "00";
                 document.getElementById("minutos").innerHTML = "00";
                 document.getElementById("segundos").innerHTML = "00";
+                return; // Para a execução da função aqui
             }
+
+            var dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+            var horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+            var segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+            document.getElementById("dias").innerHTML = dias < 10 ? "0" + dias : dias;
+            document.getElementById("horas").innerHTML = horas < 10 ? "0" + horas : horas;
+            // Corrigido de 'minutes' para 'minutos' na condição:
+            document.getElementById("minutos").innerHTML = minutos < 10 ? "0" + minutos : minutos;
+            document.getElementById("segundos").innerHTML = segundos < 10 ? "0" + segundos : segundos;
+
         }, 1000);
     </script>
 
