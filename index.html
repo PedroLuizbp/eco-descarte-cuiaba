@@ -65,15 +65,8 @@
             box-shadow: 0 4px 10px rgba(50, 160, 65, 0.3);
         }
 
-        .highlight-box {
-            border-left: 8px solid var(--ifmt-vermelho);
-            background-color: #fff9f9;
-            padding: 2rem;
-            margin: 2rem 0;
-            border-radius: 0 15px 15px 0;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.02);
-        }
-.countdown-container {
+        /* ESTILO DO CRONÔMETRO REGRESSIVO */
+        .countdown-container {
             background: #2c3e50;
             color: white;
             padding: 1.5rem;
@@ -115,6 +108,16 @@
             font-weight: normal;
             margin-top: 5px;
         }
+
+        .highlight-box {
+            border-left: 8px solid var(--ifmt-vermelho);
+            background-color: #fff9f9;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 0 15px 15px 0;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.02);
+        }
+
         .highlight-box h3 {
             margin-top: 0;
             color: var(--ifmt-vermelho);
@@ -197,6 +200,8 @@
             .info-grid { grid-template-columns: 1fr; }
             .container { padding: 1.5rem; margin: 1rem; }
             h1 { font-size: 1.6rem; }
+            .countdown-clock { font-size: 1.4rem; gap: 8px; }
+            .countdown-segment { min-width: 50px; padding: 5px 8px; }
         }
     </style>
 </head>
@@ -215,13 +220,35 @@
         <div class="banner-periodo">
             📅 Participe de <strong>01 a 03 de Junho</strong>
         </div>
+
+        <div class="countdown-container">
+            <p class="countdown-title" id="cronometro-titulo">Tempo restante para o início da ação</p>
+            <div class="countdown-clock">
+                <div class="countdown-segment">
+                    <span id="dias">00</span>
+                    <span class="countdown-label">Dias</span>
+                </div>
+                <div class="countdown-segment">
+                    <span id="horas">00</span>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-segment">
+                    <span id="minutos">00</span>
+                    <span class="countdown-label">Min</span>
+                </div>
+                <div class="countdown-segment">
+                    <span id="segundos">00</span>
+                    <span class="countdown-label">Seg</span>
+                </div>
+            </div>
+        </div>
         
         <div class="highlight-box">
             <h3>Por que descartar corretamente? ♻️</h3>
             <ul>
                 <li><strong>Evita a Contaminação:</strong> Metais como mercúrio e cádmio são bioacumulativos. Um único vazamento pode contaminar milhares de litros de água.</li>
                 <li><strong>Protege sua Saúde:</strong> O contato com esses metais pesados afeta o sistema nervoso central e pode causar danos renais severos.</li>
-                <li><strong>Economia Circular:</strong> O zinco e o aço recuperados voltam para a indústria, reduzindo o impacto da extração mineral.</li>
+                <li><strong>Economia Circular:</strong> O zinco e o aço recuperados voltam para a indústria, narrowing o impacto da extração mineral.</li>
             </ul>
         </div>
 
@@ -233,7 +260,7 @@
         <div class="info-grid">
             <div class="info-card">
                 <h3>📍 Onde Entregar?</h3>
-                <p>Nossas caixas exclusivas estão posicionadas estrategicamente nas <strong>entrandas da IFMT Campus Cuiabá - Cel. Octayde Jorge da Silva<strong> e na entrada do <strong>restaurante do IFMT</strong>, facilitando o acesso de toda a comunidade acadêmica.</p>
+                <p>Nossas caixas exclusivas estão posicionadas estrategicamente nas entrandas do Campus Cuiabá - Cel. Octayde Jorge da Silva e na entrada do restaurante do IFMT restaurante do IFMT, facilitando o acesso de toda a comunidade acadêmica.</p>
             </div>
             <div class="info-card">
                 <h3>🛠️ Como Separar?</h3>
@@ -246,6 +273,38 @@
         <p><strong>Realização:</strong> Turma de Engenharia da Computação - IFMT</p>
         <p>© 2026 | Tecnologia a serviço do Meio Ambiente</p>
     </div>
+
+    <script>
+        // Define a data alvo (1º de Junho de 2026 às 08:00)
+        var dataAlvo = new Date("Jun 1, 2026 08:00:00").getTime();
+
+        var x = setInterval(function() {
+            var agora = new Date().getTime();
+            var diferenca = dataAlvo - agora;
+
+            // Cálculos de tempo para dias, horas, minutos e segundos
+            var dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+            var horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+            var segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+            // Exibe o resultado nos elementos correspondentes
+            document.getElementById("dias").innerHTML = dias < 10 ? "0" + dias : dias;
+            document.getElementById("horas").innerHTML = horas < 10 ? "0" + horas : horas;
+            document.getElementById("minutos").innerHTML = minutos < 10 ? "0" + minutos : minutos;
+            document.getElementById("segundos").innerHTML = segundos < 10 ? "0" + segundos : segundos;
+
+            // Se a contagem regressiva terminar, muda o texto
+            if (diferenca < 0) {
+                clearInterval(x);
+                document.getElementById("cronometro-titulo").innerHTML = "Ação iniciada!";
+                document.getElementById("dias").innerHTML = "00";
+                document.getElementById("horas").innerHTML = "00";
+                document.getElementById("minutos").innerHTML = "00";
+                document.getElementById("segundos").innerHTML = "00";
+            }
+        }, 1000);
+    </script>
 
 </body>
 </html>
