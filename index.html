@@ -65,22 +65,23 @@
             box-shadow: 0 4px 10px rgba(50, 160, 65, 0.3);
         }
 
-        /* ESTILO DO CRONÔMETRO REGRESSIVO */
+        /* TIMER PERSONALIZADO E INTEGRADO */
         .countdown-container {
-            background: #2c3e50;
-            color: white;
+            background: #f4fbf5; /* Fundo verde bem claro, combinando com o tema */
+            border: 2px solid #c8e6c9; /* Borda sutil verde */
+            color: #2c3e50;
             padding: 1.5rem;
             border-radius: 15px;
             text-align: center;
             margin: 2rem 0;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 6px rgba(50, 160, 65, 0.05);
         }
 
         .countdown-title {
             font-size: 1.1rem;
             margin-top: 0;
-            margin-bottom: 10px;
-            color: #f39c12;
+            margin-bottom: 15px;
+            color: var(--ifmt-verde-escuro); /* Texto integrado */
             text-transform: uppercase;
             letter-spacing: 1px;
             font-weight: bold;
@@ -90,23 +91,27 @@
             display: flex;
             justify-content: center;
             gap: 15px;
-            font-size: 2rem;
+            font-size: 2.2rem;
             font-weight: bold;
         }
 
         .countdown-segment {
-            background: rgba(255, 255, 255, 0.1);
+            background: white; /* Caixas brancas para destacar os números */
+            border: 1px solid #e2e8f0;
+            color: var(--ifmt-verde-escuro); /* Números em verde */
             padding: 10px 15px;
-            border-radius: 8px;
-            min-width: 70px;
+            border-radius: 10px;
+            min-width: 75px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
         }
 
         .countdown-label {
             display: block;
             font-size: 0.8rem;
-            color: #bdc3c7;
+            color: #7f8c8d; /* Legendas em cinza neutro */
             font-weight: normal;
             margin-top: 5px;
+            text-transform: lowercase;
         }
 
         .highlight-box {
@@ -200,8 +205,8 @@
             .info-grid { grid-template-columns: 1fr; }
             .container { padding: 1.5rem; margin: 1rem; }
             h1 { font-size: 1.6rem; }
-            .countdown-clock { font-size: 1.4rem; gap: 8px; }
-            .countdown-segment { min-width: 50px; padding: 5px 8px; }
+            .countdown-clock { font-size: 1.5rem; gap: 8px; }
+            .countdown-segment { min-width: 55px; padding: 5px 8px; }
         }
     </style>
 </head>
@@ -226,19 +231,19 @@
             <div class="countdown-clock">
                 <div class="countdown-segment">
                     <span id="dias">00</span>
-                    <span class="countdown-label">Dias</span>
+                    <span class="countdown-label">dias</span>
                 </div>
                 <div class="countdown-segment">
                     <span id="horas">00</span>
-                    <span class="countdown-label">Horas</span>
+                    <span class="countdown-label">horas</span>
                 </div>
                 <div class="countdown-segment">
                     <span id="minutos">00</span>
-                    <span class="countdown-label">Min</span>
+                    <span class="countdown-label">min</span>
                 </div>
                 <div class="countdown-segment">
                     <span id="segundos">00</span>
-                    <span class="countdown-label">Seg</span>
+                    <span class="countdown-label">seg</span>
                 </div>
             </div>
         </div>
@@ -246,9 +251,10 @@
         <div class="highlight-box">
             <h3>Por que descartar corretamente? ♻️</h3>
             <ul>
-                <li><strong>Evita a Contaminação:</strong> Metais como mercúrio e cádmio são bioacumulativos. Um único vazamento pode contaminar milhares de litros de água.</li>
+                <li><strong>Preservação Ambiental:</strong> Metais como mercúrio e cádmio são bioacumulativos. Um único vazamento pode contaminar milhares de litros de água.</li>
                 <li><strong>Protege sua Saúde:</strong> O contato com esses metais pesados afeta o sistema nervoso central e pode causar danos renais severos.</li>
-                <li><strong>Economia Circular:</strong> O zinco e o aço recuperados voltam para a indústria, narrowing o impacto da extração mineral.</li>
+                <li><strong>Economia Circular:</strong> O zinco e o aço recuperados voltam para a indústria, reduzindo o impacto da extração mineral.</li>
+                <li><strong>Prevenção de Acidentes:</strong> Evita curtos-circuitos, vazamentos corrosivos e incêndios nos caminhões de lixo e nos aterros sanitários.</li>
             </ul>
         </div>
 
@@ -260,7 +266,7 @@
         <div class="info-grid">
             <div class="info-card">
                 <h3>📍 Onde Entregar?</h3>
-                <p>Nossas caixas exclusivas estão posicionadas estrategicamente nas entrandas do Campus Cuiabá - Cel. Octayde Jorge da Silva e na entrada do restaurante do IFMT restaurante do IFMT, facilitando o acesso de toda a comunidade acadêmica.</p>
+                <p>Nossas caixas exclusivas estão posicionadas estrategicamente nas entrandas do Campus Cuiabá - Cel. Octayde Jorge da Silva e na entrada do restaurante do IFMT, facilitando o acesso de toda a comunidade acadêmica.</p>
             </div>
             <div class="info-card">
                 <h3>🛠️ Como Separar?</h3>
@@ -282,19 +288,16 @@
             var agora = new Date().getTime();
             var diferenca = dataAlvo - agora;
 
-            // Cálculos de tempo para dias, horas, minutos e segundos
             var dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
             var horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             var minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
             var segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
 
-            // Exibe o resultado nos elementos correspondentes
             document.getElementById("dias").innerHTML = dias < 10 ? "0" + dias : dias;
             document.getElementById("horas").innerHTML = horas < 10 ? "0" + horas : horas;
-            document.getElementById("minutos").innerHTML = minutos < 10 ? "0" + minutos : minutos;
+            document.getElementById("minutos").innerHTML = minutes < 10 ? "0" + minutos : minutos;
             document.getElementById("segundos").innerHTML = segundos < 10 ? "0" + segundos : segundos;
 
-            // Se a contagem regressiva terminar, muda o texto
             if (diferenca < 0) {
                 clearInterval(x);
                 document.getElementById("cronometro-titulo").innerHTML = "Ação iniciada!";
